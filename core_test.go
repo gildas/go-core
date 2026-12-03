@@ -2,6 +2,7 @@ package core_test
 
 import (
 	"encoding/json"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -101,20 +102,20 @@ func TestCanUnmarshalFlextInt64(t *testing.T) {
 }
 
 func TestCanExecEvery(t *testing.T) {
-	var count int
+	var count atomic.Int32 // the job runs in another goroutine
 	stopme, pingme, changeme := core.ExecEvery(func(tick int64, at time.Time, changeme chan time.Duration) {
-		count++
-		t.Logf("Tick #%d at %s, count is now: %d", tick, at, count)
+		current := count.Add(1)
+		t.Logf("Tick #%d at %s, count is now: %d", tick, at, current)
 	}, 200*time.Millisecond)
 	defer close(stopme)
 	time.Sleep(350 * time.Millisecond)
-	assert.Equal(t, 2, count)
+	assert.Equal(t, int32(2), count.Load())
 	pingme <- true
 	time.Sleep(10 * time.Millisecond)
-	assert.Equal(t, 3, count)
+	assert.Equal(t, int32(3), count.Load())
 	changeme <- 300 * time.Millisecond
 	time.Sleep(350 * time.Millisecond)
-	assert.Equal(t, 4, count)
+	assert.Equal(t, int32(4), count.Load())
 }
 
 func TestCanCalculateExponentialBackoff(t *testing.T) {
