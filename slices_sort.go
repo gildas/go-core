@@ -1,6 +1,6 @@
 package core
 
-import "golang.org/x/exp/slices"
+import "slices"
 
 // Sort sorts a slice of items
 //

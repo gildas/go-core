@@ -5,9 +5,8 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
-
-	"golang.org/x/exp/slices"
 )
 
 // CaseInsensitiveTypeRegistry contains a map of identifier vs Type
