@@ -32,32 +32,32 @@ func (duration Duration) ToISO8601() string {
 
 	buffer.WriteString("P")
 	if years > 0 {
-		buffer.WriteString(fmt.Sprintf("%dY", years))
+		fmt.Fprintf(&buffer, "%dY", years)
 	}
 	if months > 0 {
-		buffer.WriteString(fmt.Sprintf("%dM", months))
+		fmt.Fprintf(&buffer, "%dM", months)
 		days = days - (months * 30)
 	}
 	if days > 0 {
-		buffer.WriteString(fmt.Sprintf("%dD", days))
+		fmt.Fprintf(&buffer, "%dD", days)
 	}
 	if hours > 0 || minutes > 0 || seconds > 0 || milliseconds > 0 {
 		buffer.WriteString("T")
 	}
 	if hours > 0 {
-		buffer.WriteString(fmt.Sprintf("%dH", hours))
+		fmt.Fprintf(&buffer, "%dH", hours)
 	}
 	if minutes > 0 {
-		buffer.WriteString(fmt.Sprintf("%dM", minutes))
+		fmt.Fprintf(&buffer, "%dM", minutes)
 	}
 	if seconds > 0 {
 		if milliseconds == 0 {
-			buffer.WriteString(fmt.Sprintf("%dS", seconds))
+			fmt.Fprintf(&buffer, "%dS", seconds)
 		} else {
-			buffer.WriteString(fmt.Sprintf("%d.%03dS", seconds, milliseconds))
+			fmt.Fprintf(&buffer, "%d.%03dS", seconds, milliseconds)
 		}
 	} else if milliseconds > 0 {
-		buffer.WriteString(fmt.Sprintf("%d.%03dS", seconds, milliseconds))
+		fmt.Fprintf(&buffer, "%d.%03dS", seconds, milliseconds)
 	}
 
 	return buffer.String()

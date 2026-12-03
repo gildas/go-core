@@ -58,7 +58,7 @@ func (resource DecoratedResource) ResourceName() string {
 		return pluralize(strings.ToLower(carrier.GetType()))
 	}
 	dataType := reflect.TypeOf(resource.Data)
-	if dataType.Kind() == reflect.Ptr {
+	if dataType.Kind() == reflect.Pointer {
 		return pluralize(strings.ToLower(dataType.Elem().Name()))
 	}
 	return pluralize(strings.ToLower(dataType.Name()))
