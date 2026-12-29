@@ -26,7 +26,7 @@ func GetEnvAsString(name, fallback string) string {
 // if not present, the fallback value is used
 func GetEnvAsBool(name string, fallback bool) bool {
 	if value, ok := os.LookupEnv(name); ok && len(value) > 0 {
-		return strings.Contains("1onyestrue", strings.ToLower(value))
+		return Contains([]string{"1", "on", "yes", "true"}, strings.ToLower(value))
 	}
 	return fallback
 }

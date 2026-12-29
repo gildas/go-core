@@ -53,6 +53,19 @@ func TestCanGetEnvAsBool(t *testing.T) {
 	assert.Equal(t, true, value)
 }
 
+func TestGetEnvAsBoolRejectsPartialMatches(t *testing.T) {
+	for _, input := range []string{"n", "e", "rue", "o", "1on", "onYES", "1onyestrue"} {
+		t.Setenv("TEST", input)
+		assert.False(t, core.GetEnvAsBool("TEST", true), "input %q", input)
+	}
+}
+
+func TestGetEnvAsBoolUsesFallbackForEmptyValue(t *testing.T) {
+	t.Setenv("TEST", "")
+	assert.True(t, core.GetEnvAsBool("TEST", true))
+	assert.False(t, core.GetEnvAsBool("TEST", false))
+}
+
 func TestCanGetEnvAsInt(t *testing.T) {
 	_ = os.Setenv("TEST", "12")
 	defer func() {
