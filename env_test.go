@@ -51,6 +51,11 @@ func TestCanGetEnvAsBool(t *testing.T) {
 
 	value = core.GetEnvAsBool("NOT_HERE", true)
 	assert.Equal(t, true, value)
+
+	for _, value := range []string{"y", "n", "no", "fal", "tru", "ff"} {
+		t.Setenv("TEST", value)
+		assert.False(t, core.GetEnvAsBool("TEST", true))
+	}
 }
 
 func TestCanGetEnvAsInt(t *testing.T) {
